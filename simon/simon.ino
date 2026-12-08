@@ -17,8 +17,8 @@ typedef struct Color {
 
 typedef struct Button {
   int pin;
-  int state;
-  int last;
+  int state = HIGH;
+  int last = HIGH;
   unsigned long timer;
   void (*onPress)();
 };
@@ -40,6 +40,12 @@ void readButton(Button &button){
     button.onPress();
   }
   button.last = button.state;
+}
+
+void checkColor(char color, char boton){
+  if (color == boton){
+    digitalWrite
+  }
 }
 
 void setup() {
@@ -68,5 +74,13 @@ void loop() {
   purple.red = 128;
   purple.blue = 128;
   
-  //inicializar botones
+  //buttons
+  Button buttonRed;
+  buttonRed.pin = PIN_BTN_R;
+  Button buttonGreen;
+  buttonGreen.pin = PIN_BTN_G;
+  Button buttonYellow;
+  buttonYellow.pin = PIN_BTN_Y;
+  Button buttonPurple;
+  buttonPurple.pin = PIN_BTN_P;
 }
